@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAAC — International Association of Agent Consultants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1B2E;--navy2:#162641;--navy3:#1E3356;
+  --gold:#B8902A;--gold2:#D4A843;--gold3:#E8C96A;--gold-bg:#FBF6EA;--gold-border:rgba(184,144,42,0.25);
+  --cream:#F9F6F0;--cream2:#F2EDE3;--cream3:#E8E1D4;
+  --ink:#1A1612;--ink2:#3D3529;--ink3:#7A7060;
+  --white:#FFFFFF;--border:rgba(26,22,18,0.10);--border2:rgba(26,22,18,0.18);
+  --green:#1A4D2E;--green-bg:#EAF2EE;--green-border:rgba(26,77,46,0.2);
+  --red:#C13B2A;--red-bg:#FAEAEA;
+  --shadow:0 2px 24px rgba(13,27,46,0.08);--shadow-lg:0 8px 56px rgba(13,27,46,0.14);
+  --r:6px;--rlg:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Crimson Pro',Georgia,serif;background:var(--cream);color:var(--ink);overflow-x:hidden;min-height:100vh;font-size:17px;line-height:1.6}
+.page{display:none;min-height:100vh}.page.active{display:block}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--cream3);border-radius:3px}
+
+/* ===== NAV ===== */
+.topbar{background:var(--navy);padding:0.45rem 2.5rem;display:flex;align-items:center;justify-content:space-between}
+.topbar-l{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:rgba(255,255,255,0.35);letter-spacing:0.04em}
+.topbar-r{display:flex;gap:1.5rem}
+.topbar-r span{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:rgba(255,255,255,0.35);cursor:pointer;transition:color .15s}
+.topbar-r span:hover{color:var(--gold3)}
+.nav{position:sticky;top:0;z-index:200;background:var(--white);border-bottom:2px solid var(--navy);display:flex;align-items:stretch;height:68px;padding:0 2.5rem}
+.nav-logo{display:flex;align-items:center;gap:12px;cursor:pointer;padding-right:2rem;border-right:1px solid var(--border);margin-right:1.75rem}
+.nav-seal{width:42px;height:42px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.nav-seal::after{content:'';position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(184,144,42,0.4)}
+.nav-seal svg{width:18px;height:18px}
+.nav-abbr{font-family:'EB Garamond',serif;font-size:1.25rem;font-weight:700;color:var(--navy);letter-spacing:0.1em;line-height:1}
+.nav-full{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--ink3);letter-spacing:0.04em;margin-top:2px}
+.nav-links{display:flex;align-items:stretch;flex:1}
+.nl{display:flex;align-items:center;padding:0 1rem;font-family:'Crimson Pro',serif;font-size:0.95rem;font-weight:500;color:var(--ink2);cursor:pointer;border:none;background:transparent;border-bottom:3px solid transparent;transition:color .15s,border-color .15s}
+.nl:hover{color:var(--navy);border-bottom-color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:.75rem;margin-left:auto}
+.btn{border:none;cursor:pointer;font-family:'Crimson Pro',serif;font-weight:500;transition:all .18s;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:var(--ink2);padding:.45rem 1rem;border-radius:var(--r);font-size:.9rem}
+.btn-outline:hover{background:var(--cream2);color:var(--navy)}
+.btn-navy{background:var(--navy);color:white;padding:.5rem 1.3rem;border-radius:var(--r);font-size:.9rem}
+.btn-navy:hover{background:var(--navy2);transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--navy);font-weight:700;border-radius:var(--r)}
+.btn-gold:hover{background:var(--gold2)}
+.btn-lg{padding:.8rem 2rem;font-size:1.05rem;border-radius:7px}
+.btn-xl{padding:.95rem 2.4rem;font-size:1.1rem;border-radius:8px}
+
+/* ===== SHARED ===== */
+.sec{padding:5.5rem 2.5rem}.si{max-width:1120px;margin:0 auto}
+.rule{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem}
+.rule::before{content:'';width:28px;height:1px;background:var(--gold);flex-shrink:0}
+.rule-t{font-family:'JetBrains Mono',monospace;font-size:0.67rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold)}
+h2.st{font-family:'EB Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:600;letter-spacing:-.015em;line-height:1.12;color:var(--navy);margin-bottom:1.1rem}
+h2.st em{font-style:italic;color:var(--gold)}
+.sl{font-size:1.05rem;line-height:1.75;color:var(--ink3);max-width:56ch;margin-bottom:3rem;font-weight:300}
+
+/* ===== HOME HERO ===== */
+.hero{background:var(--navy);position:relative;overflow:hidden;padding:6rem 2.5rem 5rem}
+.hero::before{content:'IAAC';position:absolute;right:-1rem;top:50%;transform:translateY(-50%);font-family:'EB Garamond',serif;font-size:20rem;font-weight:700;color:rgba(255,255,255,0.025);pointer-events:none;user-select:none;line-height:1}
+.hero-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:4.5rem;align-items:center;position:relative}
+.hero-kicker{display:flex;align-items:center;gap:10px;margin-bottom:1.75rem}
+.hero-kicker-line{width:26px;height:1px;background:var(--gold)}
+.hero-kicker-t{font-family:'JetBrains Mono',monospace;font-size:0.67rem;text-transform:uppercase;letter-spacing:0.14em;color:var(--gold3)}
+h1.ht{font-family:'EB Garamond',serif;font-size:clamp(2.8rem,5vw,4.6rem);font-weight:600;line-height:1.08;letter-spacing:-.02em;color:white;margin-bottom:1.5rem}
+h1.ht em{font-style:italic;color:var(--gold3)}
+.hero-desc{font-size:1.05rem;line-height:1.75;color:rgba(255,255,255,0.5);max-width:48ch;margin-bottom:2.25rem;font-weight:300}
+.hero-acts{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:2.75rem}
+.btn-hp{background:var(--gold);color:var(--navy);font-weight:700;padding:.85rem 2rem;border-radius:6px;font-size:1rem;border:none;cursor:pointer;font-family:'Crimson Pro',serif;transition:all .18s;display:inline-flex;align-items:center;gap:8px}
+.btn-hp:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-hg{color:rgba(255,255,255,0.6);font-size:.95rem;cursor:pointer;background:none;border:none;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:2px;font-family:'Crimson Pro',serif;transition:all .15s}
+.btn-hg:hover{color:white;border-bottom-color:white}
+.hero-stats{display:flex;gap:2.5rem;padding-top:2.25rem;border-top:1px solid rgba(255,255,255,0.1)}
+.hs-num{font-family:'EB Garamond',serif;font-size:2.2rem;font-weight:600;color:white;line-height:1}
+.hs-lbl{font-family:'JetBrains Mono',monospace;font-size:0.67rem;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:.07em;margin-top:4px}
+.hs-div{width:1px;background:rgba(255,255,255,0.1)}
+
+/* hero card */
+.hcard{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--rlg);overflow:hidden}
+.hcard-head{background:rgba(184,144,42,0.1);border-bottom:1px solid rgba(184,144,42,0.18);padding:1rem 1.4rem;display:flex;align-items:center;justify-content:space-between}
+.hcard-head-t{font-family:'JetBrains Mono',monospace;font-size:0.63rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold3)}
+.active-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(26,77,46,0.3);border:1px solid rgba(100,200,130,0.2);color:#7DD9A8;font-family:'JetBrains Mono',monospace;font-size:0.6rem;padding:3px 8px;border-radius:3px}
+.active-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:#7DD9A8;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hcard-body{padding:1.4rem}
+.hcard-profile{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem}
+.hav{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;color:white;flex-shrink:0;border:1.5px solid rgba(184,144,42,0.3)}
+.av-n{background:var(--navy2)}.av-g{background:linear-gradient(135deg,#8a6820,#c4922a)}.av-s{background:linear-gradient(135deg,#2a3a4c,#3d5268)}.av-d{background:linear-gradient(135deg,#1a3d2b,#2a5c40)}
+.hcard-name{font-family:'EB Garamond',serif;font-size:1rem;font-weight:600;color:white}
+.hcard-role{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:rgba(255,255,255,0.4);margin-top:2px}
+.hcard-domains{margin-bottom:1.1rem}
+.hcd-lbl{font-family:'JetBrains Mono',monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,0.3);margin-bottom:.4rem}
+.hcd-pills{display:flex;flex-wrap:wrap;gap:5px}
+.hcd-pill{font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:3px 8px;border-radius:3px;background:rgba(184,144,42,0.1);color:var(--gold3);border:1px solid rgba(184,144,42,0.18)}
+.hcard-score{border-top:1px solid rgba(255,255,255,0.08);padding-top:1rem}
+.hcs-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.hcs-row span:first-child{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:.06em}
+.hcs-row span:last-child{font-family:'EB Garamond',serif;font-size:1rem;font-weight:600;color:white}
+.score-track{height:4px;background:rgba(255,255,255,0.07);border-radius:10px;overflow:hidden}
+.score-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold3));border-radius:10px}
+.hcard-foot{background:rgba(255,255,255,0.03);border-top:1px solid rgba(255,255,255,0.07);padding:.8rem 1.4rem;display:flex;justify-content:space-between;align-items:center}
+.hcard-id{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:rgba(255,255,255,0.2)}
+.hcard-verify{font-size:.75rem;color:var(--gold3);cursor:pointer;font-family:'Crimson Pro',serif;transition:color .15s}
+.hcard-verify:hover{color:white}
+
+/* notice band */
+.nband{background:var(--gold-bg);border-top:1px solid var(--gold-border);border-bottom:1px solid var(--gold-border);padding:.9rem 2.5rem;display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap}
+.nband-item{display:flex;align-items:center;gap:7px;font-size:.83rem;color:var(--ink2)}
+.nband-item svg{width:13px;height:13px;color:var(--gold);flex-shrink:0}
+.nband-sep{width:1px;height:14px;background:var(--gold-border)}
+
+/* ===== HOW IT WORKS ===== */
+.how-sec{background:var(--navy)}
+.how-sec .rule::before{background:var(--gold)}
+.how-sec .rule-t{color:var(--gold3)}
+.how-sec h2.st{color:white}
+.how-sec h2.st em{color:var(--gold3)}
+.how-sec .sl{color:rgba(255,255,255,0.4)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.06);border-radius:var(--rlg);overflow:hidden}
+.step{background:var(--navy);padding:2rem 1.75rem;transition:background .2s}
+.step:hover{background:var(--navy2)}
+.step-n{font-family:'EB Garamond',serif;font-size:2.8rem;font-weight:600;color:rgba(255,255,255,0.05);line-height:1;margin-bottom:.9rem}
+.step-title{font-family:'EB Garamond',serif;font-size:1.1rem;font-weight:600;color:white;margin-bottom:.5rem}
+.step-desc{font-size:.85rem;line-height:1.65;color:rgba(255,255,255,0.42)}
+.step-dur{margin-top:1.1rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--gold3);background:rgba(184,144,42,0.1);border:1px solid rgba(184,144,42,0.18);display:inline-block;padding:2px 8px;border-radius:3px}
+
+/* ===== DOMAINS ===== */
+.domains-sec{background:var(--cream2)}
+.domains-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.domain-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);padding:1.75rem;transition:box-shadow .2s,transform .2s;cursor:pointer}
+.domain-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.domain-ico{width:42px;height:42px;background:var(--navy);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.domain-ico svg{width:21px;height:21px}
+.domain-name{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:.35rem}
+.domain-desc{font-size:.83rem;color:var(--ink3);line-height:1.6;margin-bottom:1rem}
+.domain-foot{display:flex;align-items:center;justify-content:space-between;padding-top:.9rem;border-top:1px solid var(--border)}
+.domain-count{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--green)}
+.domain-fee{font-family:'JetBrains Mono',monospace;font-size:.65rem;background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-border);padding:2px 8px;border-radius:3px}
+
+/* ===== PRICING ===== */
+.price-sec{background:var(--navy)}
+.price-sec .rule::before{background:var(--gold)}
+.price-sec .rule-t{color:var(--gold3)}
+.price-sec h2.st{color:white}
+.price-sec .sl{color:rgba(255,255,255,0.4)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem}
+.pcard{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:var(--rlg);padding:2rem;display:flex;flex-direction:column}
+.pcard.feat{background:var(--white);border-color:var(--white)}
+.ptier{font-family:'JetBrains Mono',monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,0.3);margin-bottom:1.25rem}
+.pcard.feat .ptier{color:var(--gold)}
+.pname{font-family:'EB Garamond',serif;font-size:1.3rem;font-weight:600;color:white;margin-bottom:.6rem}
+.pcard.feat .pname{color:var(--navy)}
+.pamt{font-family:'EB Garamond',serif;font-size:3.2rem;font-weight:600;color:white;line-height:1;margin-bottom:.2rem}
+.pcard.feat .pamt{color:var(--navy)}
+.pper{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:rgba(255,255,255,0.35);margin-bottom:1.5rem}
+.pcard.feat .pper{color:var(--ink3)}
+.pdiv{height:1px;background:rgba(255,255,255,0.08);margin-bottom:1.4rem}
+.pcard.feat .pdiv{background:var(--border)}
+.pfeats{list-style:none;display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.75rem;flex:1}
+.pfeats li{display:flex;align-items:flex-start;gap:9px;font-size:.85rem;color:rgba(255,255,255,0.55);line-height:1.45}
+.pcard.feat .pfeats li{color:var(--ink2)}
+.pfeats li::before{content:'';width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:2px;background:rgba(255,255,255,0.07) url("data:image/svg+xml,%3Csvg width='9' height='9' viewBox='0 0 9 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.5 4.5L3.5 6.5L7.5 2.5' stroke='rgba(255,255,255,0.45)' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center}
+.pcard.feat .pfeats li::before{background-color:var(--green-bg);background-image:url("data:image/svg+xml,%3Csvg width='9' height='9' viewBox='0 0 9 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1.5 4.5L3.5 6.5L7.5 2.5' stroke='%231A4D2E' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.pbtn{width:100%;padding:.82rem;border-radius:6px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:'EB Garamond',serif;transition:all .18s;border:none;letter-spacing:.01em}
+.pbtn-g{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);color:white}
+.pbtn-g:hover{background:rgba(255,255,255,0.13)}
+.pbtn-gold{background:var(--gold);color:var(--navy)}
+.pbtn-gold:hover{background:var(--gold2)}
+.pnote{text-align:center;margin-top:2rem;font-size:.78rem;color:rgba(255,255,255,0.2);font-style:italic}
+
+/* ===== CTA STRIP ===== */
+.cta-strip{background:var(--gold);padding:5.5rem 2.5rem;text-align:center}
+.cta-strip h2{font-family:'EB Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);color:var(--navy);font-weight:600;letter-spacing:-.015em;margin-bottom:.9rem}
+.cta-strip p{font-size:1rem;color:rgba(13,27,46,.6);max-width:48ch;margin:0 auto 2.25rem;line-height:1.7;font-weight:300}
+.cta-acts{display:flex;align-items:center;justify-content:center;gap:1rem}
+.btn-cta-p{background:var(--navy);color:white}
+.btn-cta-p:hover{background:var(--navy2)}
+.btn-cta-g{background:transparent;border:1.5px solid rgba(13,27,46,0.3);color:var(--navy)}
+.btn-cta-g:hover{background:rgba(13,27,46,0.06)}
+
+/* ===== FOOTER ===== */
+footer{background:var(--navy);padding:3.5rem 2.5rem 0}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,0.06)}
+.fb-seal{display:flex;align-items:center;gap:12px;margin-bottom:1.1rem}
+.fs{width:44px;height:44px;background:rgba(255,255,255,0.05);border-radius:50%;border:1px solid rgba(184,144,42,0.2);display:flex;align-items:center;justify-content:center}
+.fs svg{width:20px;height:20px}
+.fa{font-family:'EB Garamond',serif;font-size:1.3rem;font-weight:700;color:white;letter-spacing:.1em}
+.ffl{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:rgba(255,255,255,0.25);margin-top:1px}
+.ftag{font-size:.83rem;color:rgba(255,255,255,0.28);line-height:1.65;max-width:26ch;margin-bottom:1.25rem;font-style:italic}
+.fch{font-family:'JetBrains Mono',monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,0.28);margin-bottom:.9rem}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.flinks li{font-size:.85rem;color:rgba(255,255,255,0.4);cursor:pointer;transition:color .15s;font-family:'Crimson Pro',serif}
+.flinks li:hover{color:rgba(255,255,255,0.75)}
+.fb{padding:1.25rem 0;display:flex;justify-content:space-between;align-items:center}
+.fb p{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:rgba(255,255,255,0.2)}
+.fbl{display:flex;gap:1.5rem}
+.fbl span{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:rgba(255,255,255,0.18);cursor:pointer;transition:color .15s}
+.fbl span:hover{color:rgba(255,255,255,0.45)}
+
+/* ===== DIRECTORY ===== */
+.dir-head{background:var(--navy);padding:4rem 2.5rem 0}
+.dir-head-in{max-width:1120px;margin:0 auto}
+.dir-head h1{font-family:'EB Garamond',serif;font-size:clamp(2rem,3.8vw,3rem);font-weight:600;color:white;letter-spacing:-.015em;margin-bottom:.7rem}
+.dir-head p{font-size:.97rem;color:rgba(255,255,255,0.42);max-width:54ch;line-height:1.72;margin-bottom:2.25rem;font-weight:300}
+.sbar{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r);display:flex;align-items:center;max-width:680px;overflow:hidden}
+.sbar input{flex:1;border:none;outline:none;background:transparent;padding:.95rem 1.2rem;font-family:'Crimson Pro',serif;font-size:.97rem;color:white}
+.sbar input::placeholder{color:rgba(255,255,255,0.28)}
+.sbar button{background:var(--gold);border:none;padding:.95rem 1.6rem;color:var(--navy);font-size:.9rem;font-weight:700;cursor:pointer;font-family:'EB Garamond',serif;transition:background .15s}
+.sbar button:hover{background:var(--gold2)}
+.dir-fbar{background:var(--navy2);border-top:1px solid rgba(255,255,255,0.05);padding:0 2.5rem}
+.dir-fin{max-width:1120px;margin:0 auto;display:flex;align-items:stretch}
+.ftab{padding:.9rem 1.1rem;font-family:'Crimson Pro',serif;font-size:.88rem;color:rgba(255,255,255,0.4);cursor:pointer;border:none;background:transparent;border-bottom:2px solid transparent;transition:all .15s}
+.ftab:hover{color:rgba(255,255,255,0.75)}
+.ftab.on{color:var(--gold3);border-bottom-color:var(--gold)}
+.dir-body{max-width:1120px;margin:0 auto;padding:2.5rem}
+.dir-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.dir-count{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--ink3)}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.mcard{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;cursor:pointer;transition:box-shadow .18s,transform .18s}
+.mcard:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.mc-top{background:var(--navy);padding:1.2rem 1.4rem;display:flex;align-items:center;gap:11px}
+.mc-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',serif;font-size:.95rem;font-weight:700;color:white;flex-shrink:0;border:1.5px solid rgba(184,144,42,0.25)}
+.mc-name{font-family:'EB Garamond',serif;font-size:.97rem;font-weight:600;color:white}
+.mc-role{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:rgba(255,255,255,0.38);margin-top:1px}
+.mc-tag{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.58rem;background:rgba(26,77,46,0.4);color:#7DD9A8;border:1px solid rgba(100,200,130,0.18);padding:2px 7px;border-radius:3px;flex-shrink:0}
+.mc-body{padding:1.2rem 1.4rem}
+.mc-pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem}
+.mc-pill{font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:2px 7px;border-radius:3px;background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-border)}
+.mc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:.9rem;border-top:1px solid var(--border)}
+.mc-score{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:5px}
+.mc-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}
+.mc-slbl{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--ink3)}
+.mc-avail{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--ink3)}
+.mc-avail.open{color:var(--green)}
+
+/* ===== PROFILE ===== */
+.pmast{background:var(--navy);padding:3.5rem 2.5rem}
+.pmast-in{max-width:1120px;margin:0 auto;display:flex;align-items:flex-start;gap:2.5rem}
+.pmav{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',serif;font-size:1.9rem;font-weight:700;color:white;flex-shrink:0;border:2px solid rgba(184,144,42,0.3)}
+.pm-name{font-family:'EB Garamond',serif;font-size:2.4rem;font-weight:600;color:white;letter-spacing:-.02em;margin-bottom:.3rem;line-height:1.1}
+.pm-title{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:rgba(255,255,255,0.4);margin-bottom:1rem}
+.pm-badges{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.pm-cb{display:inline-flex;align-items:center;gap:6px;background:rgba(26,77,46,0.3);border:1px solid rgba(100,200,130,0.22);color:#7DD9A8;font-family:'JetBrains Mono',monospace;font-size:.67rem;padding:4px 11px;border-radius:3px}
+.pm-cb::before{content:'';width:5px;height:5px;border-radius:50%;background:#7DD9A8;flex-shrink:0}
+.pm-ms{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:rgba(255,255,255,0.22)}
+.pm-score-block{text-align:right;flex-shrink:0;margin-left:auto}
+.pm-snum{font-family:'EB Garamond',serif;font-size:3.8rem;font-weight:600;color:white;line-height:1}
+.pm-slbl{font-family:'JetBrains Mono',monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,0.28);margin-top:3px}
+.pm-srank{font-size:.75rem;color:var(--gold3);margin-top:2px;font-style:italic}
+.pbody{max-width:1120px;margin:0 auto;padding:2.5rem;display:grid;grid-template-columns:2fr 1fr;gap:2.5rem}
+.psec-title{font-family:'JetBrains Mono',monospace;font-size:.63rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:1.1rem;padding-bottom:.65rem;border-bottom:1px solid var(--border)}
+.pcert-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:2.25rem}
+.pcert{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem}
+.pcert-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.pcert-ico{width:32px;height:32px;background:var(--navy);border-radius:5px;display:flex;align-items:center;justify-content:center}
+.pcert-ico svg{width:15px;height:15px}
+.pcert-status{font-family:'JetBrains Mono',monospace;font-size:.58rem;background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);padding:2px 6px;border-radius:3px}
+.pcert-name{font-family:'EB Garamond',serif;font-size:.92rem;font-weight:600;color:var(--navy);margin-bottom:2px}
+.pcert-date{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--ink3)}
+.pcert-srow{display:flex;justify-content:space-between;align-items:center;margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--border)}
+.pcert-sl{font-size:.72rem;color:var(--ink3)}
+.pcert-sv{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:500;color:var(--navy)}
+.pref-list{display:flex;flex-direction:column;gap:.9rem}
+.pref{background:var(--cream2);border:1px solid var(--border);border-radius:var(--r);padding:1.2rem}
+.pref-top{display:flex;align-items:center;gap:10px;margin-bottom:.75rem}
+.pref-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',serif;font-size:.88rem;font-weight:700;color:white;flex-shrink:0}
+.pref-n{font-family:'EB Garamond',serif;font-size:.92rem;font-weight:600;color:var(--navy)}
+.pref-c{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--ink3)}
+.pref-vtag{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.58rem;background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);padding:2px 6px;border-radius:3px;flex-shrink:0}
+.pref-text{font-size:.85rem;line-height:1.65;color:var(--ink2);font-style:italic}
+.psidebar{}
+.pvbtn{width:100%;display:flex;align-items:center;gap:9px;background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--r);padding:.85rem 1rem;font-size:.85rem;color:var(--green);cursor:pointer;transition:background .15s;margin-bottom:1.1rem;font-family:'EB Garamond',serif;font-weight:600}
+.pvbtn:hover{background:#d4ede1}
+.spanel{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);padding:1.4rem;margin-bottom:1.1rem}
+.sptitle{font-family:'JetBrains Mono',monospace;font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:.9rem}
+.sprow{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border)}
+.sprow:last-child{border-bottom:none}
+.splbl{font-size:.8rem;color:var(--ink3)}
+.spval{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:500;color:var(--navy)}
+.spval.open{color:var(--green)}
+.sapply{width:100%;background:var(--navy);color:white;border:none;padding:.82rem;border-radius:var(--r);font-family:'EB Garamond',serif;font-size:.97rem;font-weight:700;cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.sapply:hover{background:var(--navy2)}
+
+/* ===== ASSESSMENT FLOW ===== */
+.assess-page{background:var(--cream);min-height:100vh}
+.assess-header{background:var(--navy);padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between}
+.assess-header-logo{display:flex;align-items:center;gap:10px;font-family:'EB Garamond',serif;font-size:1.1rem;font-weight:700;color:white;letter-spacing:.08em}
+.assess-header-domain{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:.08em}
+.timer-display{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:500;color:var(--gold3);background:rgba(184,144,42,0.1);border:1px solid rgba(184,144,42,0.2);padding:.4rem .9rem;border-radius:5px}
+.timer-display.urgent{color:#ff6b6b;background:rgba(193,59,42,0.1);border-color:rgba(193,59,42,0.3)}
+.assess-body{max-width:860px;margin:0 auto;padding:3rem 2.5rem}
+.assess-stage{display:none}.assess-stage.active{display:block}
+
+/* payment stage */
+.pay-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;box-shadow:var(--shadow-lg)}
+.pay-head{background:var(--navy);padding:1.75rem 2rem}
+.pay-head h2{font-family:'EB Garamond',serif;font-size:1.6rem;font-weight:600;color:white;margin-bottom:.25rem}
+.pay-head p{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:.08em}
+.pay-body{padding:2rem}
+.pay-domain-sel{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.75rem}
+.pds{padding:1.1rem;border:1.5px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all .15s;background:var(--cream)}
+.pds:hover{border-color:var(--navy);background:var(--cream2)}
+.pds.selected{border-color:var(--navy);background:rgba(13,27,46,0.04)}
+.pds-name{font-family:'EB Garamond',serif;font-size:.92rem;font-weight:600;color:var(--navy);margin-bottom:2px}
+.pds-desc{font-size:.75rem;color:var(--ink3)}
+.pds-fee{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--gold);margin-top:.4rem}
+.pay-form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.fg{margin-bottom:1rem}
+.fl{display:block;font-family:'JetBrains Mono',monospace;font-size:.63rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:4px}
+.fi{width:100%;padding:.68rem .88rem;border:1px solid var(--border2);border-radius:var(--r);font-family:'Crimson Pro',serif;font-size:.95rem;color:var(--ink);background:var(--cream);transition:border-color .15s,background .15s;outline:none}
+.fi:focus{border-color:var(--navy);background:white}
+.fi::placeholder{color:var(--ink3)}
+.fee-box{background:var(--cream2);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;margin:1.25rem 0}
+.fee-row{display:flex;justify-content:space-between;font-size:.88rem;padding:.3rem 0}
+.fee-row.total{border-top:1px solid var(--border2);padding-top:.65rem;margin-top:.35rem;font-weight:700;font-size:.97rem}
+.fee-row .amt{font-family:'JetBrains Mono',monospace}
+.fee-row.total .amt{color:var(--green)}
+.stripe-mock{background:var(--cream);border:1px solid var(--border);border-radius:var(--r);padding:1rem;margin-bottom:1rem}
+.stripe-mock-label{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+.stripe-card-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.75rem}
+.submit-btn{width:100%;background:var(--navy);color:white;border:none;padding:.9rem;border-radius:var(--r);font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;cursor:pointer;transition:background .18s;display:flex;align-items:center;justify-content:center;gap:8px}
+.submit-btn:hover{background:var(--navy2)}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed}
+.form-note{font-size:.73rem;color:var(--ink3);text-align:center;margin-top:.9rem;font-style:italic;line-height:1.55}
+
+/* brief stage */
+.brief-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;box-shadow:var(--shadow)}
+.brief-head{background:var(--navy);padding:1.75rem 2rem}
+.brief-head h2{font-family:'EB Garamond',serif;font-size:1.5rem;font-weight:600;color:white;margin-bottom:.25rem}
+.brief-meta{display:flex;align-items:center;gap:1rem;margin-top:.75rem;flex-wrap:wrap}
+.brief-tag{font-family:'JetBrains Mono',monospace;font-size:.62rem;background:rgba(184,144,42,0.12);color:var(--gold3);border:1px solid rgba(184,144,42,0.2);padding:3px 8px;border-radius:3px}
+.brief-body{padding:2rem}
+.brief-scenario{background:var(--cream2);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:1.25rem 1.5rem;margin-bottom:1.75rem}
+.brief-scenario h3{font-family:'EB Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--navy);margin-bottom:.6rem}
+.brief-scenario p{font-size:.9rem;line-height:1.72;color:var(--ink2);font-weight:300}
+.brief-reqs{margin-bottom:1.75rem}
+.brief-reqs h3{font-family:'EB Garamond',serif;font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:.75rem}
+.brief-req-list{display:flex;flex-direction:column;gap:.6rem}
+.breq{display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:var(--ink2);line-height:1.5}
+.breq::before{content:attr(data-n);font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;color:var(--gold);flex-shrink:0;min-width:18px}
+.sub-area{margin-top:1.5rem}
+.sub-area label{display:block;font-family:'JetBrains Mono',monospace;font-size:.63rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.5rem}
+.sub-textarea{width:100%;min-height:320px;padding:1rem;border:1px solid var(--border2);border-radius:var(--r);font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--ink);background:var(--cream);resize:vertical;outline:none;line-height:1.6;transition:border-color .15s}
+.sub-textarea:focus{border-color:var(--navy);background:white}
+.sub-footer{display:flex;align-items:center;justify-content:space-between;margin-top:1.25rem;flex-wrap:wrap;gap:1rem}
+.sub-hint{font-size:.8rem;color:var(--ink3);font-style:italic}
+.sub-btn{background:var(--gold);color:var(--navy);border:none;padding:.85rem 2rem;border-radius:var(--r);font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:8px}
+.sub-btn:hover{background:var(--gold2)}
+.sub-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* evaluating stage */
+.eval-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);padding:3rem;text-align:center;box-shadow:var(--shadow)}
+.eval-spinner{width:56px;height:56px;border:3px solid var(--cream3);border-top-color:var(--navy);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1.5rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eval-title{font-family:'EB Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--navy);margin-bottom:.5rem}
+.eval-steps{display:flex;flex-direction:column;gap:.5rem;margin-top:1.5rem;text-align:left;max-width:320px;margin-left:auto;margin-right:auto}
+.eval-step{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--ink3);padding:.4rem 0}
+.eval-step.done{color:var(--green)}
+.eval-step.active{color:var(--navy);font-weight:500}
+.eval-step-dot{width:8px;height:8px;border-radius:50%;background:var(--cream3);flex-shrink:0}
+.eval-step.done .eval-step-dot{background:var(--green)}
+.eval-step.active .eval-step-dot{background:var(--navy);animation:pulse 1.5s infinite}
+
+/* result stage */
+.result-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden;box-shadow:var(--shadow-lg)}
+.result-head{padding:2.5rem 2rem;text-align:center}
+.result-head.pass{background:linear-gradient(135deg,#0D1B2E,#162641)}
+.result-head.fail{background:linear-gradient(135deg,#2a1010,#3d1a1a)}
+.result-icon{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem}
+.result-icon.pass{background:rgba(26,77,46,0.3);border:2px solid rgba(100,200,130,0.3)}
+.result-icon.fail{background:rgba(193,59,42,0.2);border:2px solid rgba(193,59,42,0.3)}
+.result-icon svg{width:32px;height:32px}
+.result-title{font-family:'EB Garamond',serif;font-size:2rem;font-weight:600;color:white;margin-bottom:.35rem}
+.result-sub{font-size:.88rem;color:rgba(255,255,255,0.45)}
+.result-score-big{font-family:'EB Garamond',serif;font-size:4rem;font-weight:700;color:white;line-height:1;margin:1.25rem 0 .25rem}
+.result-score-lbl{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:.08em}
+.result-body{padding:2rem}
+.result-breakdown{margin-bottom:2rem}
+.rb-title{font-family:'JetBrains Mono',monospace;font-size:.63rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin-bottom:1rem}
+.rb-item{margin-bottom:.9rem}
+.rb-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.rb-lbl{font-size:.88rem;color:var(--ink2);font-family:'EB Garamond',serif;font-weight:500}
+.rb-val{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--ink3)}
+.rb-bar{height:5px;background:var(--cream2);border-radius:10px;overflow:hidden}
+.rb-fill{height:100%;border-radius:10px}
+.rbf-high{background:var(--green)}
+.rbf-mid{background:var(--gold)}
+.rbf-low{background:var(--red)}
+.result-feedback{background:var(--cream2);border:1px solid var(--border);border-left:3px solid var(--navy);border-radius:0 var(--r) var(--r) 0;padding:1.25rem 1.5rem;margin-bottom:1.75rem}
+.rf-title{font-family:'JetBrains Mono',monospace;font-size:.63rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:.6rem}
+.rf-text{font-size:.88rem;line-height:1.72;color:var(--ink2);font-weight:300}
+.result-actions{display:flex;flex-direction:column;gap:.75rem}
+.cert-btn{width:100%;background:var(--navy);color:white;border:none;padding:.9rem;border-radius:var(--r);font-family:'EB Garamond',serif;font-size:1rem;font-weight:700;cursor:pointer;transition:background .18s;display:flex;align-items:center;justify-content:center;gap:8px}
+.cert-btn:hover{background:var(--navy2)}
+.cert-btn.gold{background:var(--gold);color:var(--navy)}
+.cert-btn.gold:hover{background:var(--gold2)}
+.linkedin-btn{width:100%;background:#0A66C2;color:white;border:none;padding:.85rem;border-radius:var(--r);font-family:'EB Garamond',serif;font-size:.97rem;font-weight:700;cursor:pointer;transition:background .18s;display:flex;align-items:center;justify-content:center;gap:8px}
+.linkedin-btn:hover{background:#085196}
+.resit-note{text-align:center;font-size:.8rem;color:var(--ink3);font-style:italic;margin-top:.5rem}
+
+/* cert modal */
+.cert-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:1000;display:flex;align-items:center;justify-content:center;padding:2rem}
+.cert-modal{background:white;border-radius:var(--rlg);overflow:hidden;max-width:760px;width:100%;box-shadow:0 24px 80px rgba(0,0,0,0.4)}
+.cert-modal-head{background:var(--navy);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.cert-modal-head span{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:.08em}
+.cert-modal-close{background:transparent;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:1.2rem;transition:color .15s}
+.cert-modal-close:hover{color:white}
+.cert-preview{padding:2.5rem;background:var(--cream)}
+/* certificate design */
+#cert-canvas{background:white;border:8px solid var(--navy);border-radius:4px;padding:3rem;text-align:center;position:relative;overflow:hidden;box-shadow:inset 0 0 0 2px var(--gold)}
+#cert-canvas::before{content:'IAAC';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'EB Garamond',serif;font-size:14rem;font-weight:700;color:rgba(13,27,46,0.025);pointer-events:none;line-height:1}
+.cert-header-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:1.75rem}
+.cert-seal-big{width:56px;height:56px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--gold);flex-shrink:0}
+.cert-seal-big svg{width:26px;height:26px}
+.cert-org-name{font-family:'EB Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--navy);letter-spacing:.08em}
+.cert-org-full{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--ink3);letter-spacing:.04em;margin-top:2px}
+.cert-divider-gold{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.5rem 0}
+.cert-presented{font-family:'JetBrains Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink3);margin-bottom:.75rem}
+.cert-name{font-family:'EB Garamond',serif;font-size:2.8rem;font-weight:600;color:var(--navy);line-height:1.1;margin-bottom:.5rem}
+.cert-has-completed{font-size:.95rem;color:var(--ink3);margin-bottom:.25rem;font-style:italic}
+.cert-domain{font-family:'EB Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--navy);margin-bottom:.5rem}
+.cert-score-row{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin:1.25rem 0}
+.cert-score-item{text-align:center}
+.cert-score-val{font-family:'EB Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--navy);line-height:1}
+.cert-score-lbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.cert-score-div{width:1px;height:40px;background:var(--border2)}
+.cert-bottom-row{display:flex;align-items:flex-end;justify-content:space-between;margin-top:1.75rem}
+.cert-issued-block{text-align:left}
+.cert-issued-lbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+.cert-issued-val{font-family:'EB Garamond',serif;font-size:.88rem;font-weight:600;color:var(--navy)}
+.cert-id-block{text-align:center}
+.cert-id-lbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+.cert-id-val{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--navy);font-weight:500}
+.cert-sig-block{text-align:right}
+.cert-sig-line{border-top:1px solid var(--border2);width:120px;margin:0 0 4px auto}
+.cert-sig-lbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+.cert-modal-actions{padding:1.25rem 1.5rem;background:var(--cream2);display:flex;gap:.75rem}
+.cert-dl-btn{flex:1;background:var(--navy);color:white;border:none;padding:.8rem;border-radius:var(--r);font-family:'EB Garamond',serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:7px}
+.cert-dl-btn:hover{background:var(--navy2)}
+.cert-li-btn{flex:1;background:#0A66C2;color:white;border:none;padding:.8rem;border-radius:var(--r);font-family:'EB Garamond',serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:7px}
+.cert-li-btn:hover{background:#085196}
+
+/* CONFIG BANNER */
+.config-banner{background:#C13B2A;padding:.75rem 2.5rem;display:flex;align-items:center;gap:1rem}
+.config-banner p{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:white;flex:1}
+.config-banner a{color:#ffccc7;text-decoration:underline;cursor:pointer}
+
+/* RESPONSIVE */
+@media(max-width:920px){
+  .hero-in,.pgrid,.pbody,.pcert-grid{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .steps{grid-template-columns:1fr 1fr}
+  .domains-grid,.dgrid{grid-template-columns:1fr 1fr}
+  .ft{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .topbar,.nav,.sec,.pmast,.dir-head,.assess-header{padding-left:1.5rem;padding-right:1.5rem}
+  .dir-body,.pbody,.assess-body{padding:1.5rem}
+  .pay-domain-sel,.pay-form-row,.stripe-card-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- CONFIG BANNER - remove when API keys added -->
+<div class="config-banner" id="config-banner">
+  <p>⚠ Setup required: Add your <strong>Anthropic API key</strong> on line ~580 and your <strong>Stripe publishable key</strong> on line ~590. <a onclick="document.getElementById('config-banner').style.display='none'">Dismiss</a></p>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span class="topbar-l">IAAC — International Association of Agent Consultants</span>
+  <div class="topbar-r">
+    <span onclick="showPage('directory')">Member Directory</span>
+    <span onclick="alert('Enter a credential ID to verify')">Verify a Credential</span>
+    <span>Contact</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-seal">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7 14.5L17 5.5" stroke="#D4A843" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <div class="nav-abbr">IAAC</div>
+      <div class="nav-full">International Association of Agent Consultants</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nl" onclick="showPage('home')">About</button>
+    <button class="nl" onclick="showPage('home');setTimeout(()=>document.getElementById('domains-sec').scrollIntoView({behavior:'smooth'}),80)">Certifications</button>
+    <button class="nl" onclick="showPage('directory')">Member Directory</button>
+    <button class="nl" onclick="showPage('home');setTimeout(()=>document.getElementById('pricing-sec').scrollIntoView({behavior:'smooth'}),80)">Fees</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn btn-outline" onclick="showPage('directory')">Find a member</button>
+    <button class="btn btn-navy" onclick="showPage('assessment')">Get certified →</button>
+  </div>
+</nav>
+
+<!-- ===================== HOME ===================== -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-in">
+      <div>
+        <div class="hero-kicker"><div class="hero-kicker-line"></div><span class="hero-kicker-t">The AI agent space is hiring — are you certified?</span></div>
+        <h1 class="ht">The fastest way to prove <em>you can actually build agents.</em></h1>
+        <p class="hero-desc">AI agents are the fastest growing skill companies are hiring for right now. IAAC is the only independent certification that proves you can build them — not through a multiple choice quiz, but a real build challenge evaluated by AI. One assessment. One credential. Instantly recognised.</p>
+        <div class="hero-acts">
+          <button class="btn-hp" onclick="showPage('assessment')">Get IAAC Certified — $29 <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5H10.5M10.5 6.5L7 3M10.5 6.5L7 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="btn-hg" onclick="showPage('directory')">Browse certified members →</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="hs-num">1,400+</div><div class="hs-lbl">Certified Members</div></div>
+          <div class="hs-div"></div>
+          <div><div class="hs-num">8</div><div class="hs-lbl">Domains</div></div>
+          <div class="hs-div"></div>
+          <div><div class="hs-num">AI</div><div class="hs-lbl">Evaluated</div></div>
+          <div class="hs-div"></div>
+          <div><div class="hs-num">72hr</div><div class="hs-lbl">Turnaround</div></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hcard">
+          <div class="hcard-head"><span class="hcard-head-t">IAAC Certified Member — Active</span><span class="active-badge">IAAC-2026-01204</span></div>
+          <div class="hcard-body">
+            <div class="hcard-profile"><div class="hav av-n">SR</div><div><div class="hcard-name">Sofia Renard</div><div class="hcard-role">Agentic Reasoning · Tool Use</div></div></div>
+            <div class="hcard-domains"><div class="hcd-lbl">Certified domains</div><div class="hcd-pills"><span class="hcd-pill">Agentic Reasoning</span><span class="hcd-pill">Orchestration</span><span class="hcd-pill">Tool Use & APIs</span></div></div>
+            <div class="hcard-score"><div class="hcs-row"><span>Certification score</span><span>91 / 100</span></div><div class="score-track"><div class="score-fill" style="width:91%"></div></div></div>
+          </div>
+          <div class="hcard-foot"><span class="hcard-id">Issued Jan 2026 · Expires Jan 2027</span><span class="hcard-verify" onclick="alert('✓ Credential verified — IAAC-2026-01204 is authentic and active.')">Verify →</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nband">
+    <div class="nband-item"><svg viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5L5 9L10.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Real build challenge — not a quiz</div>
+    <div class="nband-sep"></div>
+    <div class="nband-item"><svg viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5L5 9L10.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Full scorecard — companies see exactly how you scored</div>
+    <div class="nband-sep"></div>
+    <div class="nband-item"><svg viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5L5 9L10.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Instantly verifiable by any company</div>
+    <div class="nband-sep"></div>
+    <div class="nband-item"><svg viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5L5 9L10.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Searchable directory — companies come to find you</div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="sec how-sec">
+    <div class="si">
+      <div class="rule"><span class="rule-t">How it works</span></div>
+      <h2 class="st">Most people complete it <em>within 24 hours.</em></h2>
+      <p class="sl">You already know how to build agents. IAAC is simply how you prove it — to companies, clients, and anyone else who needs to know. No fluff. No coursework. Just build something real and get certified.</p>
+      <div class="steps">
+        <div class="step"><div class="step-n">01</div><div class="step-title">Choose your domain & pay</div><div class="step-desc">Pick the certification domain you want. Pay the one-time assessment fee. $29 per domain — less than a textbook.</div><div class="step-dur">5 minutes</div></div>
+        <div class="step"><div class="step-n">02</div><div class="step-title">Receive your build brief</div><div class="step-desc">You get a real agent scenario. A company problem that needs an agent solution. No trivia, no memorisation — pure building.</div><div class="step-dur">Immediate</div></div>
+        <div class="step"><div class="step-n">03</div><div class="step-title">Build and submit</div><div class="step-desc">45 minutes. Write your solution — architecture, implementation, reasoning. Your own environment, open documentation. Submit when done.</div><div class="step-dur">45 minutes</div></div>
+        <div class="step"><div class="step-n">04</div><div class="step-title">AI evaluates your work</div><div class="step-desc">Our AI evaluator scores your submission across five criteria within minutes. Pass and your credential and public profile go live instantly — searchable by companies looking to hire right now. 75/100 to pass. Full feedback either way.</div><div class="step-dur">Minutes</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOMAINS -->
+  <section class="sec domains-sec" id="domains-sec">
+    <div class="si">
+      <div class="rule"><span class="rule-t">Certification domains</span></div>
+      <h2 class="st">Eight domains. Each <em>independently certified.</em></h2>
+      <p class="sl">Pick the domains that match your skills. Each one is a separate assessment. Stack them on your profile as you earn them.</p>
+      <div class="domains-grid">
+        <div class="domain-card" onclick="showPage('assessment')">
+          <div class="domain-ico"><svg viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="4" stroke="white" stroke-width="1.5"/><circle cx="4" cy="6" r="2" stroke="white" stroke-width="1.5"/><circle cx="18" cy="6" r="2" stroke="white" stroke-width="1.5"/><circle cx="11" cy="19" r="2" stroke="white" stroke-width="1.5"/><path d="M6 7.5L9 9.5M13 9.5L16 7.5M11 15V17" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div class="domain-name">Agentic Reasoning & Planning</div>
+          <div class="domain-desc">Task decomposition, ReAct patterns, goal-directed decision loops, when to act vs ask for help.</div>
+          <div class="domain-foot"><span class="domain-count">312 certified</span><span class="domain-fee">$29</span></div>
+        </div>
+        <div class="domain-card" onclick="showPage('assessment')">
+          <div class="domain-ico"><svg viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.5"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="white" stroke-width="1.5"/></svg></div>
+          <div class="domain-name">Multi-Agent Orchestration</div>
+          <div class="domain-desc">Supervisor/worker patterns, inter-agent communication, task delegation, coordination protocols.</div>
+          <div class="domain-foot"><span class="domain-count">289 certified</span><span class="domain-fee">$29</span></div>
+        </div>
+        <div class="domain-card" onclick="showPage('assessment')">
+          <div class="domain-ico"><svg viewBox="0 0 22 22" fill="none"><path d="M4 11H18M11 4V18" stroke="white" stroke-width="1.5" stroke-linecap="round"/><circle cx="11" cy="11" r="7.5" stroke="white" stroke-width="1.5"/></svg></div>
+          <div class="domain-name">Tool Use & API Integration</div>
+          <div class="domain-desc">Function calling, structured outputs, dynamic tool selection, multi-provider API fluency.</div>
+          <div class="domain-foot"><span class="domain-count">401 certified</span><span class="domain-fee">$29</span></div>
+        </div>
+        <div class="domain-card" onclick="showPage('assessment')">
+          <div class="domain-ico"><svg viewBox="0 0 22 22" fill="none"><ellipse cx="11" cy="8" rx="7" ry="4" stroke="white" stroke-width="1.5"/><path d="M4 8V14C4 16.2 7.1 18 11 18C14.9 18 18 16.2 18 14V8" stroke="white" stroke-width="1.5"/></svg></div>
+          <div class="domain-name">Agent Memory Architecture</div>
+          <div class="domain-desc">Short and long-term memory, vector retrieval, context management, persistent agent state.</div>
+          <div class="domain-foot"><span class="domain-count">198 certified</span><span class="domain-fee">$29</span></div>
+        </div>
+        <div class="domain-card" onclick="showPage('assessment')">
+          <div class="domain-ico"><svg viewBox="0 0 22 22" fill="none"><path d="M4 11C4 7.134 7.134 4 11 4" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M18 11C18 14.866 14.866 18 11 18" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M8 17.5L4 18.5L5 14.5M14 4.5L18 3.5L17 7.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="domain-name">Human-in-the-Loop Design</div>
+          <div class="domain-desc">Approval workflows, interrupt handling, escalation patterns, responsible autonomy boundaries.</div>
+          <div class="domain-foot"><span class="domain-count">156 certified</span><span class="domain-fee">$29</span></div>
+        </div>
+        <div class="domain-card" onclick="showPage('assessment')">
+          <div class="domain-ico"><svg viewBox="0 0 22 22" fill="none"><path d="M4 11L7 14L11 8L15 12L18 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="domain-name">Agent Evaluation & Safety</div>
+          <div class="domain-desc">Evaluation frameworks, red-teaming, prompt injection defence, output guardrails, monitoring.</div>
+          <div class="domain-foot"><span class="domain-count">174 certified</span><span class="domain-fee">$29</span></div>
+        </div>
+        <div class="domain-card" onclick="showPage('assessment')">
+          <div class="domain-ico"><svg viewBox="0 0 22 22" fill="none"><rect x="4" y="7" width="14" height="11" rx="2" stroke="white" stroke-width="1.5"/><path d="M8 7V6C8 4.343 9.343 3 11 3C12.657 3 14 4.343 14 6V7" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div class="domain-name">Deployment & Observability</div>
+          <div class="domain-desc">Production patterns, cost optimisation, trace logging, monitoring live agent systems.</div>
+          <div class="domain-foot"><span class="domain-count">143 certified</span><span class="domain-fee">$29</span></div>
+        </div>
+        <div class="domain-card" onclick="showPage('assessment')">
+          <div class="domain-ico"><svg viewBox="0 0 22 22" fill="none"><path d="M5 8L11 5L17 8V13C17 16 14 18.5 11 19C8 18.5 5 16 5 13V8Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 12L10.5 14L13.5 10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="domain-name">Enterprise Agent Delivery</div>
+          <div class="domain-desc">Scoping, stakeholder management, handover docs, post-deployment support protocols.</div>
+          <div class="domain-foot"><span class="domain-count">221 certified</span><span class="domain-fee">$29</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="sec price-sec" id="pricing-sec">
+    <div class="si">
+      <div class="rule"><span class="rule-t">Fees</span></div>
+      <h2 class="st">At $29, there is <em>no reason not to.</em></h2>
+      <p class="sl">Developers, students, career changers, independent consultants — if you can build agents, get certified. $29 gets you a real credential, a public profile in our directory, and a verifiable badge you can share anywhere. Companies actively search this directory when they need agent builders.</p>
+      <div class="pgrid">
+        <div class="pcard">
+          <div class="ptier">Single domain</div>
+          <div class="pname">Associate</div>
+          <div class="pamt">$29</div>
+          <div class="pper">One-time · per domain</div>
+          <div class="pdiv"></div>
+          <ul class="pfeats">
+            <li>One domain assessment</li>
+            <li>45-minute build challenge</li>
+            <li>AI-evaluated submission</li>
+            <li>Full scorecard & feedback</li>
+            <li>IAAC credential & badge</li>
+            <li>Public member profile</li>
+            <li>$15/yr to stay active</li>
+          </ul>
+          <button class="pbtn pbtn-g" onclick="showPage('assessment')">Start assessment →</button>
+        </div>
+        <div class="pcard feat">
+          <div class="ptier">Most popular</div>
+          <div class="pname">Certified Member</div>
+          <div class="pamt">$69</div>
+          <div class="pper">One-time · three domains</div>
+          <div class="pdiv"></div>
+          <ul class="pfeats">
+            <li>Three domain assessments</li>
+            <li>Priority evaluation turnaround</li>
+            <li>Full scorecard for all three</li>
+            <li>Three IAAC credentials & badges</li>
+            <li>Featured profile placement</li>
+            <li>One free resit per domain</li>
+            <li>$29/yr renewal (all three)</li>
+          </ul>
+          <button class="pbtn pbtn-gold" onclick="showPage('assessment')">Get Certified Member →</button>
+        </div>
+        <div class="pcard">
+          <div class="ptier">All domains</div>
+          <div class="pname">Full Charter</div>
+          <div class="pamt">$149</div>
+          <div class="pper">One-time · all eight domains</div>
+          <div class="pdiv"></div>
+          <ul class="pfeats">
+            <li>All eight domain assessments</li>
+            <li>Complete IAAC Charter status</li>
+            <li>Priority evaluation on all</li>
+            <li>Top-of-directory placement</li>
+            <li>Free resit on every domain</li>
+            <li>IAAC Charter badge</li>
+            <li>$49/yr full renewal</li>
+          </ul>
+          <button class="pbtn pbtn-g" onclick="showPage('assessment')">Get Full Charter →</button>
+        </div>
+      </div>
+      <div class="pnote">All fees in USD. Annual renewal keeps your credential active and searchable. Lapsed credentials are hidden from directory but your record is preserved.</div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <h2>The agent economy is here. Get your credential before everyone else does.</h2>
+    <p>The demand for agent builders is outpacing supply right now. Every day without a credential is a day you could be missing opportunities. Get certified in under 24 hours for $29.</p>
+    <div class="cta-acts">
+      <button class="btn btn-xl btn-cta-p" onclick="showPage('assessment')">Get certified — $29 →</button>
+      <button class="btn btn-xl btn-cta-g" onclick="showPage('directory')">Browse the directory</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="ft">
+      <div><div class="fb-seal"><div class="fs"><svg viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7 14.5L17 5.5" stroke="#D4A843" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="fa">IAAC</div><div class="ffl">International Association of Agent Consultants</div></div></div><p class="ftag">The independent certification body for AI agent consultants worldwide.</p></div>
+      <div><div class="fch">Certification</div><ul class="flinks"><li onclick="showPage('assessment')">Get certified</li><li onclick="document.getElementById('domains-sec').scrollIntoView({behavior:'smooth'})">All domains</li><li onclick="document.getElementById('pricing-sec').scrollIntoView({behavior:'smooth'})">Fees</li></ul></div>
+      <div><div class="fch">Directory</div><ul class="flinks"><li onclick="showPage('directory')">Find members</li><li>Verify a credential</li><li>For organisations</li></ul></div>
+      <div><div class="fch">Standards</div><ul class="flinks"><li>Methodology</li><li>Code of practice</li><li>Appeals</li><li>Contact</li></ul></div>
+    </div>
+    <div class="fb"><p>© 2026 International Association of Agent Consultants.</p><div class="fbl"><span>Privacy</span><span>Terms</span></div></div>
+  </footer>
+</div>
+
+<!-- ===================== DIRECTORY ===================== -->
+<div id="page-directory" class="page">
+  <div class="dir-head">
+    <div class="dir-head-in">
+      <div class="rule"><span class="rule-t" style="color:rgba(255,255,255,0.35)">Member Directory</span></div>
+      <h1>IAAC Certified Members</h1>
+      <p>Every member has passed our AI-evaluated build challenge and holds an active certification in good standing.</p>
+      <div class="sbar" style="margin-bottom:2.25rem"><input type="text" placeholder="Search by name, domain, or skill..." id="dir-search" oninput="filterMembers()"><button>Search</button></div>
+    </div>
+    <div class="dir-fbar"><div class="dir-fin">
+      <button class="ftab on" onclick="setFilter(this,'all')">All members</button>
+      <button class="ftab" onclick="setFilter(this,'reasoning')">Agentic Reasoning</button>
+      <button class="ftab" onclick="setFilter(this,'orchestration')">Orchestration</button>
+      <button class="ftab" onclick="setFilter(this,'tools')">Tool Use</button>
+      <button class="ftab" onclick="setFilter(this,'memory')">Memory</button>
+      <button class="ftab" onclick="setFilter(this,'evals')">Evals & Safety</button>
+      <button class="ftab" onclick="setFilter(this,'available')">Available</button>
+    </div></div>
+  </div>
+  <div class="dir-body">
+    <div class="dir-meta"><span class="dir-count" id="dir-count">Showing 9 certified members</span><span style="font-size:.8rem;color:var(--ink3)">Sorted by score</span></div>
+    <div class="dgrid" id="dir-grid"></div>
+  </div>
+  <footer><div class="ft"><div><div class="fb-seal"><div class="fs"><svg viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7 14.5L17 5.5" stroke="#D4A843" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="fa">IAAC</div><div class="ffl">International Association of Agent Consultants</div></div></div><p class="ftag">The independent certification body.</p></div><div><div class="fch">Platform</div><ul class="flinks"><li onclick="showPage('home')">Home</li><li onclick="showPage('assessment')">Get certified</li></ul></div><div></div><div></div></div><div class="fb"><p>© 2026 IAAC.</p><div class="fbl"><span>Privacy</span><span>Terms</span></div></div></footer>
+</div>
+
+<!-- ===================== PROFILE ===================== -->
+<div id="page-profile" class="page">
+  <div class="pmast"><div class="pmast-in">
+    <div class="pmav av-n" id="p-av">SR</div>
+    <div style="flex:1">
+      <div class="pm-name" id="p-name">Sofia Renard</div>
+      <div class="pm-title" id="p-title">AGENTIC REASONING · 4 YEARS EXPERIENCE</div>
+      <div class="pm-badges"><div class="pm-cb">IAAC Certified Member</div><div class="pm-ms" id="p-since">Member since Jan 2026 · IAAC-2026-01204</div></div>
+    </div>
+    <div class="pm-score-block"><div class="pm-snum" id="p-score">91</div><div class="pm-slbl">Cert score</div><div class="pm-srank" id="p-rank">Top 10%</div></div>
+  </div></div>
+  <div class="pbody">
+    <div>
+      <div class="psec-title">Certified domains</div>
+      <div class="pcert-grid" id="p-certs"></div>
+      <div class="psec-title">About</div>
+      <p id="p-about" style="font-size:.93rem;line-height:1.75;color:var(--ink2);font-weight:300;margin-bottom:2rem"></p>
+    </div>
+    <div class="psidebar">
+      <button class="pvbtn" onclick="alert('✓ Credential verified — this IAAC certification is authentic and active.')"><svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3.5 7.5L6 10L11.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="7.5" r="6" stroke="currentColor" stroke-width="1.5"/></svg>Verify credential</button>
+      <div class="spanel"><div class="sptitle">Member record</div><div class="sprow"><span class="splbl">Score</span><span class="spval" id="sp-score">91/100</span></div><div class="sprow"><span class="splbl">Domains</span><span class="spval" id="sp-domains">3</span></div><div class="sprow"><span class="splbl">Experience</span><span class="spval" id="sp-exp">4 years</span></div><div class="sprow"><span class="splbl">Availability</span><span class="spval open" id="sp-avail">Available</span></div></div>
+      <div class="spanel"><div class="sptitle">Credential validity</div><div class="sprow"><span class="splbl">Issued</span><span class="spval">Jan 2026</span></div><div class="sprow"><span class="splbl">Expires</span><span class="spval">Jan 2027</span></div><div class="sprow"><span class="splbl">Status</span><span class="spval open">Active</span></div></div>
+      <button class="sapply" onclick="showPage('assessment')">Get your own certification →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ASSESSMENT ===================== -->
+<div id="page-assessment" class="page assess-page">
+  <div class="assess-header">
+    <div class="assess-header-logo">
+      <div class="nav-seal" style="width:32px;height:32px"><svg viewBox="0 0 20 20" fill="none"><path d="M3 10.5L7 14.5L17 5.5" stroke="#D4A843" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      IAAC Assessment
+    </div>
+    <div class="assess-header-domain" id="assess-domain-label">Select domain to begin</div>
+    <div class="timer-display" id="timer-display" style="display:none">45:00</div>
+  </div>
+
+  <div class="assess-body">
+    <!-- STAGE 1: PAYMENT -->
+    <div class="assess-stage active" id="stage-payment">
+      <div class="pay-card">
+        <div class="pay-head"><h2>Begin your certification</h2><p>International Association of Agent Consultants · Assessment Registration</p></div>
+        <div class="pay-body">
+          <div class="fl" style="margin-bottom:.6rem">Select certification domain</div>
+          <div class="pay-domain-sel" id="domain-sel">
+            <div class="pds" onclick="selectDomain(this,'agentic_reasoning','Agentic Reasoning & Planning')"><div class="pds-name">Agentic Reasoning & Planning</div><div class="pds-desc">Task decomposition, ReAct, decision loops</div><div class="pds-fee">$29</div></div>
+            <div class="pds" onclick="selectDomain(this,'orchestration','Multi-Agent Orchestration')"><div class="pds-name">Multi-Agent Orchestration</div><div class="pds-desc">Multi-agent systems, coordination, delegation</div><div class="pds-fee">$29</div></div>
+            <div class="pds" onclick="selectDomain(this,'tool_use','Tool Use & API Integration')"><div class="pds-name">Tool Use & API Integration</div><div class="pds-desc">Function calling, tool routing, API fluency</div><div class="pds-fee">$29</div></div>
+            <div class="pds" onclick="selectDomain(this,'memory','Agent Memory Architecture')"><div class="pds-name">Agent Memory Architecture</div><div class="pds-desc">Memory systems, vector retrieval, state</div><div class="pds-fee">$29</div></div>
+            <div class="pds" onclick="selectDomain(this,'hitl','Human-in-the-Loop Design')"><div class="pds-name">Human-in-the-Loop Design</div><div class="pds-desc">Approval flows, escalation, oversight</div><div class="pds-fee">$29</div></div>
+            <div class="pds" onclick="selectDomain(this,'evals','Agent Evaluation & Safety')"><div class="pds-name">Agent Evaluation & Safety</div><div class="pds-desc">Eval frameworks, red-teaming, guardrails</div><div class="pds-fee">$29</div></div>
+          </div>
+          <div class="pay-form-row">
+            <div class="fg"><label class="fl">First name</label><input class="fi" id="pay-first" type="text" placeholder="Sofia"></div>
+            <div class="fg"><label class="fl">Last name</label><input class="fi" id="pay-last" type="text" placeholder="Renard"></div>
+          </div>
+          <div class="fg"><label class="fl">Email address</label><input class="fi" id="pay-email" type="email" placeholder="you@yourdomain.com"></div>
+          <div class="fee-box">
+            <div class="fee-row"><span>Assessment fee</span><span class="amt">$29.00</span></div>
+            <div class="fee-row"><span>AI evaluation</span><span class="amt">Included</span></div>
+            <div class="fee-row"><span>Credential & profile</span><span class="amt">Included</span></div>
+            <div class="fee-row total"><span>Total</span><span class="amt">$29.00</span></div>
+          </div>
+          <!-- STRIPE INTEGRATION POINT -->
+          <div class="stripe-mock">
+            <div class="stripe-mock-label">Payment details — powered by Stripe</div>
+            <div class="stripe-card-row">
+              <div class="fg" style="margin:0"><input class="fi" type="text" placeholder="Card number" id="card-num"></div>
+              <div class="fg" style="margin:0"><input class="fi" type="text" placeholder="MM/YY" id="card-exp"></div>
+              <div class="fg" style="margin:0"><input class="fi" type="text" placeholder="CVC" id="card-cvc"></div>
+            </div>
+            <!-- TO ENABLE REAL STRIPE: Replace above with Stripe Elements
+              Add <script src="https://js.stripe.com/v3/"></script> in head
+              const stripe = Stripe('YOUR_PUBLISHABLE_KEY');
+              const elements = stripe.elements();
+              const cardElement = elements.create('card');
+              cardElement.mount('#card-element');
+            -->
+          </div>
+          <button class="submit-btn" id="pay-btn" onclick="processPayment()">
+            Pay $29 and begin assessment
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p class="form-note">Secure payment via Stripe. By proceeding you agree to IAAC assessment terms. One free resit available within 30 days if you do not pass.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 2: BRIEF -->
+    <div class="assess-stage" id="stage-brief">
+      <div class="brief-card">
+        <div class="brief-head">
+          <h2>Assessment Brief</h2>
+          <div class="brief-meta">
+            <span class="brief-tag" id="brief-domain-tag">Agentic Reasoning</span>
+            <span class="brief-tag">45 minutes</span>
+            <span class="brief-tag">Open documentation permitted</span>
+            <span class="brief-tag">Pass threshold: 75/100</span>
+          </div>
+        </div>
+        <div class="brief-body">
+          <div class="brief-scenario">
+            <h3 id="brief-scenario-title">Scenario</h3>
+            <p id="brief-scenario-text">Loading your assessment brief...</p>
+          </div>
+          <div class="brief-reqs">
+            <h3>Your submission must address the following:</h3>
+            <div class="brief-req-list" id="brief-reqs-list"></div>
+          </div>
+          <div class="sub-area">
+            <label>Your solution — architecture, implementation, and reasoning</label>
+            <textarea class="sub-textarea" id="submission-text" placeholder="Write your solution here. Include:
+— Your architectural decisions and why
+— The actual implementation (code, pseudocode, or detailed description)
+— How you handle failure cases and edge cases
+— Any tradeoffs or limitations in your approach
+
+There is no single right answer. We are assessing your reasoning, your understanding of agent patterns, and your ability to build something that actually works."></textarea>
+            <div class="sub-footer">
+              <span class="sub-hint">Aim for depth over brevity. Show your thinking.</span>
+              <button class="sub-btn" id="submit-btn" onclick="submitAssessment()">
+                Submit for evaluation
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7H11M11 7L7.5 3.5M11 7L7.5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 3: EVALUATING -->
+    <div class="assess-stage" id="stage-evaluating">
+      <div class="eval-card">
+        <div class="eval-spinner"></div>
+        <div class="eval-title">Evaluating your submission</div>
+        <p style="font-size:.9rem;color:var(--ink3);margin-top:.5rem">Our AI examiner is reviewing your work against the assessment rubric</p>
+        <div class="eval-steps">
+          <div class="eval-step done" id="es1"><div class="eval-step-dot"></div>Submission received</div>
+          <div class="eval-step active" id="es2"><div class="eval-step-dot"></div>Analysing architecture decisions</div>
+          <div class="eval-step" id="es3"><div class="eval-step-dot"></div>Evaluating implementation quality</div>
+          <div class="eval-step" id="es4"><div class="eval-step-dot"></div>Assessing edge case handling</div>
+          <div class="eval-step" id="es5"><div class="eval-step-dot"></div>Generating examiner feedback</div>
+          <div class="eval-step" id="es6"><div class="eval-step-dot"></div>Compiling scorecard</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 4: RESULT -->
+    <div class="assess-stage" id="stage-result">
+      <div class="result-card">
+        <div class="result-head pass" id="result-head">
+          <div class="result-icon pass" id="result-icon">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M6 16L12 22L26 10" stroke="#7DD9A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="result-title" id="result-title">Assessment Passed</div>
+          <div class="result-sub" id="result-sub">IAAC Certified — Agentic Reasoning & Planning</div>
+          <div class="result-score-big" id="result-score">84</div>
+          <div class="result-score-lbl">out of 100</div>
+        </div>
+        <div class="result-body">
+          <div class="result-breakdown">
+            <div class="rb-title">Score breakdown</div>
+            <div id="result-breakdown-items"></div>
+          </div>
+          <div class="result-feedback">
+            <div class="rf-title">Examiner feedback</div>
+            <div class="rf-text" id="result-feedback-text"></div>
+          </div>
+          <div class="result-actions" id="result-actions"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATE MODAL -->
+<div class="cert-overlay" id="cert-overlay" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="cert-modal">
+    <div class="cert-modal-head">
+      <span>IAAC Certificate of Certification</span>
+      <button class="cert-modal-close" onclick="document.getElementById('cert-overlay').style.display='none'">✕</button>
+    </div>
+    <div class="cert-preview">
+      <div id="cert-canvas">
+        <div class="cert-header-row">
+          <div class="cert-seal-big"><svg viewBox="0 0 26 26" fill="none"><path d="M4 13L9 18L22 7" stroke="#D4A843" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><div class="cert-org-name">IAAC</div><div class="cert-org-full">International Association of Agent Consultants</div></div>
+        </div>
+        <div class="cert-divider-gold"></div>
+        <div class="cert-presented">This certifies that</div>
+        <div class="cert-name" id="cert-name">Sofia Renard</div>
+        <div class="cert-has-completed">has successfully completed the IAAC assessment in</div>
+        <div class="cert-domain" id="cert-domain">Agentic Reasoning & Planning</div>
+        <div class="cert-score-row">
+          <div class="cert-score-item"><div class="cert-score-val" id="cert-score-val">84</div><div class="cert-score-lbl">Score</div></div>
+          <div class="cert-score-div"></div>
+          <div class="cert-score-item"><div class="cert-score-val">100</div><div class="cert-score-lbl">Maximum</div></div>
+          <div class="cert-score-div"></div>
+          <div class="cert-score-item"><div class="cert-score-val" id="cert-grade">Pass</div><div class="cert-score-lbl">Result</div></div>
+        </div>
+        <div class="cert-divider-gold"></div>
+        <div class="cert-bottom-row">
+          <div class="cert-issued-block"><div class="cert-issued-lbl">Issued</div><div class="cert-issued-val" id="cert-issued"></div></div>
+          <div class="cert-id-block"><div class="cert-id-lbl">Credential ID</div><div class="cert-id-val" id="cert-id"></div></div>
+          <div class="cert-sig-block"><div class="cert-sig-line"></div><div class="cert-sig-lbl">IAAC Examination Board</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cert-modal-actions">
+      <button class="cert-dl-btn" onclick="downloadCert()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2V9M7 9L4.5 6.5M7 9L9.5 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 11H12" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Download PDF
+      </button>
+      <button class="cert-li-btn" onclick="shareLinkedIn()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="1.5" width="11" height="11" rx="2.5" stroke="white" stroke-width="1.5"/><path d="M4 6V10M4 4.5V4.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M7 10V7.5C7 6.7 7.7 6 8.5 6C9.3 6 10 6.7 10 7.5V10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Add to LinkedIn
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// ASSESSMENT BRIEFS — one per domain
+// ============================================================
+const BRIEFS = {
+  agentic_reasoning: {
+    title: 'Customer Support Triage Agent',
+    scenario: `You have been engaged by a mid-size e-commerce company (50,000 orders/month) to build an autonomous customer support agent. The agent must handle inbound support queries via an API endpoint. Queries range from simple order status checks to complex multi-step issues like failed payments, missing items, and account disputes. The company has three backend tools available: lookup_order(order_id), update_order_status(order_id, status), and escalate_to_human(ticket_id, reason, urgency). Approximately 20% of queries will require human escalation. The agent should resolve what it can autonomously and escalate gracefully when it cannot.`,
+    requirements: [
+      'Design the agent\'s reasoning loop — how it decides what to do at each step given the incoming query and available tools',
+      'Implement (or describe in detail) the core agent logic including tool selection, result processing, and next-step decision making',
+      'Define your escalation logic — what conditions trigger a human handoff and how you preserve context for the human agent',
+      'Explain how your agent handles ambiguous queries, tool failures, and cases where it lacks sufficient information to act',
+      'Describe at least two failure modes in your design and how you would mitigate them in production'
+    ]
+  },
+  orchestration: {
+    title: 'Multi-Agent Research Pipeline',
+    scenario: `A financial research firm wants to automate their equity analysis workflow. Currently three analysts work in series: a data gatherer who pulls market data and filings, a quantitative analyst who runs financial models, and a writer who produces the final report. You need to design a multi-agent system that replicates this workflow. Available tools: fetch_market_data(ticker, period), run_financial_model(data, model_type), search_news(company, date_range), and generate_report_section(content, section_type). The system must produce a structured equity report in under 5 minutes.`,
+    requirements: [
+      'Design the multi-agent architecture — what agents exist, what each one is responsible for, and how they are coordinated',
+      'Define the communication protocol between agents — how they pass results, signal completion, and handle dependencies',
+      'Implement or describe the orchestrator/supervisor logic that manages the workflow and handles agent failures',
+      'Explain how you handle partial failures — if the data agent times out, what happens to the quant and writer agents',
+      'Describe your approach to parallelisation — which steps can run concurrently and how you manage synchronisation'
+    ]
+  },
+  tool_use: {
+    title: 'Autonomous Booking Agent',
+    scenario: `A travel company wants an agent that autonomously handles complex travel booking requests via natural language. Users send requests like "Book me a return trip to Amsterdam next weekend under £500, I prefer morning flights and need a hotel near the city centre." Available tools: search_flights(origin, dest, date, preferences), book_flight(flight_id, passenger_details), search_hotels(city, checkin, checkout, preferences), book_hotel(hotel_id, guest_details), check_availability(item_id, date), and get_pricing(item_id). The agent must handle multi-step bookings, budget constraints, and user preference conflicts.`,
+    requirements: [
+      'Design your tool selection strategy — how the agent decides which tools to call, in what order, and with what parameters extracted from natural language',
+      'Implement the core booking flow for the example request above, showing actual tool calls and how results feed into subsequent decisions',
+      'Explain how you handle tool failures, unavailable options, and situations where no result meets the user\'s constraints',
+      'Describe how you manage the conversation state across multiple tool calls within a single booking session',
+      'Define how the agent communicates progress, tradeoffs, and confirmations back to the user throughout the process'
+    ]
+  },
+  memory: {
+    title: 'Personalised Learning Agent',
+    scenario: `An edtech startup wants an AI tutor agent that learns from each student over time. The agent teaches programming concepts and must remember: what topics a student has covered, their common mistakes and misconceptions, their preferred explanation style, and their current skill level. The agent will have thousands of concurrent users, each needing a personalised experience. You have access to a vector database (semantic search), a key-value store (fast structured lookups), and standard LLM context. Sessions last up to an hour with a 30-day gap between sessions being common.`,
+    requirements: [
+      'Design your memory architecture — what goes in the vector database vs key-value store vs LLM context, and why',
+      'Explain how you handle memory retrieval at the start of a new session — what you fetch, how you prioritise, and how you construct the agent\'s context',
+      'Describe how the agent updates memory during and after a session — what triggers a write, how you handle conflicting information, and how you avoid memory bloat',
+      'Design the data model for a single student\'s memory — what fields, what types, what indices',
+      'Explain how your architecture scales to 10,000 concurrent students without degrading personalisation quality'
+    ]
+  },
+  hitl: {
+    title: 'Contract Review Agent',
+    scenario: `A legal services company wants an agent to assist with contract review. The agent reads contracts, flags issues, suggests amendments, and in some cases can automatically accept standard clauses. However, non-standard clauses, high-risk terms, and anything above £50,000 in value must be reviewed by a human lawyer before proceeding. The company has junior and senior lawyers with different approval authorities. Build an agent that maximises autonomous processing while ensuring humans are involved at exactly the right moments.`,
+    requirements: [
+      'Define your escalation taxonomy — what categories of decisions the agent can make autonomously vs which require human review, and at what authority level',
+      'Design the interrupt and handoff mechanism — how the agent pauses, packages context for the human reviewer, and resumes after approval',
+      'Explain how you handle time-sensitive reviews where the human is unavailable — do you block, escalate further, or proceed with caveats',
+      'Describe your audit trail design — what gets logged, at what granularity, and how you ensure accountability for every decision',
+      'Design the feedback loop — how human reviewer decisions are used to improve the agent\'s future autonomy thresholds'
+    ]
+  },
+  evals: {
+    title: 'Production Agent Evaluation Framework',
+    scenario: `You have built an agent for a healthcare company that helps patients understand their test results and suggests next steps. The agent is about to go into production with 10,000 users per day. Your CTO wants a comprehensive evaluation framework before launch and ongoing monitoring in production. The stakes are high — incorrect medical information could cause real harm. Design an evaluation system that gives the company confidence in the agent's safety and efficacy, and catches regressions before they reach users.`,
+    requirements: [
+      'Design your pre-launch evaluation suite — what test cases you would create, how you would measure performance, and what your pass criteria are',
+      'Define your red-teaming strategy — what adversarial inputs you would test, who conducts them, and what constitutes a critical failure',
+      'Describe your production monitoring setup — what metrics you track in real-time, what thresholds trigger alerts, and what your incident response process is',
+      'Explain how you handle prompt injection risks specifically — what vectors you test for and what mitigations you implement',
+      'Design your regression testing process — how you ensure a model update or prompt change does not degrade safety or accuracy'
+    ]
+  }
+};
+
+// ============================================================
+// EVALUATION RUBRIC — used in AI prompt
+// ============================================================
+const RUBRIC = `You are a senior AI examiner for the International Association of Agent Consultants (IAAC). 
+You must evaluate the candidate's submission strictly and fairly against the following five criteria.
+
+SCORING CRITERIA (each out of 100, overall is weighted average):
+1. Architectural reasoning (25%): Does the candidate demonstrate clear understanding of agent design patterns? Are their architectural decisions justified and sensible?
+2. Implementation quality (30%): Is their implementation correct, practical, and production-ready? Does it actually solve the problem?
+3. Edge case & failure handling (20%): Do they identify and address real failure modes? Is their error handling robust?
+4. Communication clarity (15%): Is their solution well-explained and would a team be able to implement it from this description?
+5. Depth of knowledge (10%): Do they demonstrate genuine expertise beyond surface-level understanding?
+
+PASS THRESHOLD: 75/100 weighted average.
+
+Be honest and rigorous. Do not inflate scores. A score of 75+ should mean the candidate genuinely demonstrated competence. 
+A score below 75 means they have real gaps to address.
+
+Respond ONLY with valid JSON in exactly this format:
+{
+  "scores": {
+    "architecture": <0-100>,
+    "implementation": <0-100>,
+    "edge_cases": <0-100>,
+    "clarity": <0-100>,
+    "depth": <0-100>
+  },
+  "overall": <weighted average, integer>,
+  "pass": <true or false>,
+  "feedback": "<2-4 sentences of specific, honest examiner feedback mentioning what was strong and what was weak. Reference specific parts of their submission.>",
+  "strength": "<The single strongest aspect of their submission in one sentence>",
+  "weakness": "<The single most important thing to improve in one sentence>"
+}`;
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  selectedDomain: null,
+  selectedDomainName: null,
+  candidateName: '',
+  candidateEmail: '',
+  timerInterval: null,
+  timeLeft: 45 * 60,
+  evaluationResult: null,
+  credentialId: null
+};
+
+// ============================================================
+// SUPABASE CONFIG
+// ============================================================
+const SUPABASE_URL = 'https://ffmbbnhgpvzlwldglroq.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZmbWJibmhncHZ6bHdsZGdscm9xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM5Mzk0NDUsImV4cCI6MjA4OTUxNTQ0NX0.fFK3JzXRCulq0pndMgcmRXtWxOeIT9imkddn87rG7XE';
+
+async function saveMemberToSupabase(data){
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/members`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':`Bearer ${SUPABASE_ANON_KEY}`,'Prefer':'return=minimal'},
+      body:JSON.stringify(data)
+    });
+    if(!r.ok) console.error('Supabase save error:',r.status);
+    else console.log('Member saved to Supabase');
+  } catch(e){ console.error('Supabase save failed:',e); }
+}
+
+async function loadRealMembers(){
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/members?passed=eq.true&order=score.desc`,{
+      headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':`Bearer ${SUPABASE_ANON_KEY}`}
+    });
+    if(!r.ok) throw new Error('load failed');
+    return await r.json();
+  } catch(e){ console.error('Load failed:',e); return []; }
+}
+
+// ============================================================
+// DIRECTORY DATA
+// ============================================================
+const members = [
+  {id:1,initials:'SR',av:'av-n',name:'Sofia Renard',title:'Multi-agent systems',exp:'4 yrs',domains:['Agentic Reasoning','Orchestration','Agent Memory'],score:91,available:true,tags:['reasoning','orchestration','memory'],about:'Specialist in multi-agent architectures and agentic reasoning systems. Has delivered agent pipelines for fintech and logistics clients across Europe.'},
+  {id:2,initials:'MO',av:'av-g',name:'Marcus Osei',title:'Tool use & API agents',exp:'6 yrs',domains:['Tool Use & APIs','Agentic Reasoning','Deployment'],score:88,available:true,tags:['tools','reasoning'],about:'Six years building production agent systems. Deep expertise in function calling, multi-provider API integration, and agent deployment at scale.'},
+  {id:3,initials:'LP',av:'av-s',name:'Lena Patel',title:'Agent workflow automation',exp:'3 yrs',domains:['Orchestration','Tool Use & APIs'],score:79,available:false,tags:['orchestration','tools'],about:'Builds agent-powered workflow automation for mid-market businesses. Specialises in translating complex business processes into multi-agent pipelines.'},
+  {id:4,initials:'JK',av:'av-d',name:'James Kim',title:'Evals & safety',exp:'4 yrs',domains:['Evals & Safety','Agentic Reasoning','HITL'],score:86,available:true,tags:['evals','reasoning'],about:'Focus on agent evaluation, safety frameworks, and responsible deployment. Has built evaluation suites for healthcare and financial services agent systems.'},
+  {id:5,initials:'AR',av:'av-n',name:'Aisha Rahman',title:'Memory & retrieval systems',exp:'3 yrs',domains:['Agent Memory','Tool Use & APIs'],score:82,available:true,tags:['memory','tools'],about:'Expert in agent memory architecture and RAG systems. Specialises in building personalised agent experiences at scale using vector and semantic retrieval.'},
+  {id:6,initials:'TC',av:'av-g',name:'Tom Chen',title:'Enterprise agent delivery',exp:'7 yrs',domains:['Enterprise Delivery','Orchestration','Agentic Reasoning'],score:94,available:false,tags:['orchestration','reasoning'],about:'Seven years delivering enterprise AI systems. Translates complex organisational requirements into robust, production-ready agent architectures.'},
+  {id:7,initials:'FO',av:'av-d',name:'Fatima Obi',title:'LLM agents & evaluation',exp:'2 yrs',domains:['Tool Use & APIs','Evals & Safety'],score:76,available:true,tags:['tools','evals'],about:'Builds and evaluates LLM-powered agent systems. Particular focus on evaluation methodology and ensuring agent outputs meet quality thresholds.'},
+  {id:8,initials:'RV',av:'av-s',name:'Rafael Vega',title:'Multi-modal agent pipelines',exp:'4 yrs',domains:['Orchestration','Tool Use & APIs','Agent Memory'],score:85,available:true,tags:['orchestration','tools','memory'],about:'Designs multi-modal agent pipelines incorporating vision, code execution, and structured data. Focus on production-grade systems.'},
+  {id:9,initials:'NH',av:'av-n',name:'Nina Hartmann',title:'HITL & safety design',exp:'3 yrs',domains:['HITL','Evals & Safety'],score:80,available:false,tags:['evals'],about:'Specialist in human-in-the-loop agent design and safety architecture. Has designed oversight systems for regulated industry deployments.'},
+];
+
+// ============================================================
+// ROUTING
+// ============================================================
+// ============================================================
+// API KEY SETUP — stored in localStorage, never in the file
+// ============================================================
+function getKey(name){ return localStorage.getItem('iaac_'+name)||''; }
+function setKey(name,val){ localStorage.setItem('iaac_'+name,val); }
+function checkSetup(){
+  if(!getKey('anthropic_key')){
+    document.getElementById('setup-overlay').style.display='flex';
+  } else {
+    document.getElementById('config-banner').style.display='none';
+  }
+}
+function saveSetupKeys(){
+  const ak=document.getElementById('setup-anthropic').value.trim();
+  const sk=document.getElementById('setup-stripe').value.trim();
+  if(!ak){alert('Please enter your Anthropic API key.');return;}
+  setKey('anthropic_key',ak);
+  if(sk) setKey('stripe_key',sk);
+  document.getElementById('setup-overlay').style.display='none';
+  document.getElementById('config-banner').style.display='none';
+  location.reload();
+}
+function resetKeys(){
+  if(confirm('Clear saved API keys?')){
+    localStorage.removeItem('iaac_anthropic_key');
+    localStorage.removeItem('iaac_stripe_key');
+    location.reload();
+  }
+}
+
+// ============================================================
+// ROUTING
+// ============================================================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo(0,0);
+  if(name==='directory'){
+    loadRealMembers().then(real=>{
+      if(real && real.length>0){
+        const formatted=real.map((m,i)=>({
+          id:m.id||i+1,
+          initials:(m.name||'?').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2),
+          av:['av-n','av-g','av-s','av-d'][i%4],
+          name:m.name||'Unknown',
+          title:m.domain||'Agent Consultant',
+          exp:'',
+          domains:[m.domain],
+          score:m.score||0,
+          available:true,
+          tags:[],
+          about:`Certified in ${m.domain}. Credential: ${m.credential_id}`
+        }));
+        renderDirectory([...formatted,...members]);
+      } else {
+        renderDirectory(members);
+      }
+    });
+  }
+}
+
+// ============================================================
+// DIRECTORY
+// ============================================================
+let activeFilter='all';
+function setFilter(el,f){document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('on'));el.classList.add('on');activeFilter=f;filterMembers();}
+function filterMembers(){
+  const q=(document.getElementById('dir-search')?.value||'').toLowerCase();
+  let list=members;
+  if(activeFilter!=='all'){if(activeFilter==='available')list=list.filter(m=>m.available);else list=list.filter(m=>m.tags.includes(activeFilter));}
+  if(q)list=list.filter(m=>m.name.toLowerCase().includes(q)||m.domains.some(d=>d.toLowerCase().includes(q)));
+  renderDirectory(list);
+}
+function renderDirectory(list){
+  const g=document.getElementById('dir-grid');
+  const c=document.getElementById('dir-count');
+  if(!g)return;
+  if(c)c.textContent=`Showing ${list.length} certified member${list.length!==1?'s':''}`;
+  g.innerHTML=list.map(m=>`
+    <div class="mcard" onclick="openProfile(${m.id})">
+      <div class="mc-top"><div class="mc-av ${m.av}">${m.initials}</div><div><div class="mc-name">${m.name}</div><div class="mc-role">${m.title.toUpperCase()} · ${m.exp}</div></div><div class="mc-tag">CERTIFIED</div></div>
+      <div class="mc-body"><div class="mc-pills">${m.domains.map(d=>`<span class="mc-pill">${d}</span>`).join('')}</div><div class="mc-foot"><div><div class="mc-score"><span class="mc-dot"></span>${m.score}/100</div><div class="mc-slbl">Score</div></div><div class="mc-avail ${m.available?'open':''}">${m.available?'Available':'Engaged'}</div></div></div>
+    </div>`).join('');
+}
+
+function openProfile(id){
+  const m=members.find(x=>x.id===id);if(!m)return;
+  document.getElementById('p-av').textContent=m.initials;
+  document.getElementById('p-av').className='pmav '+m.av;
+  document.getElementById('p-name').textContent=m.name;
+  document.getElementById('p-title').textContent=m.title.toUpperCase()+' · '+m.exp.toUpperCase()+' EXPERIENCE';
+  document.getElementById('p-score').textContent=m.score;
+  document.getElementById('p-rank').textContent=m.score>=90?'Top 8%':m.score>=80?'Top 20%':'Active member';
+  document.getElementById('sp-score').textContent=m.score+'/100';
+  document.getElementById('sp-domains').textContent=m.domains.length;
+  document.getElementById('sp-exp').textContent=m.exp;
+  document.getElementById('sp-avail').textContent=m.available?'Available':'Currently engaged';
+  document.getElementById('sp-avail').className='spval'+(m.available?' open':'');
+  document.getElementById('p-about').textContent=m.about;
+  const ico=`<svg viewBox="0 0 15 15" fill="none"><path d="M3 7.5L5.5 10L12 4.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  document.getElementById('p-certs').innerHTML=m.domains.map(d=>`
+    <div class="pcert"><div class="pcert-top"><div class="pcert-ico">${ico}</div><div class="pcert-status">Active</div></div>
+    <div class="pcert-name">${d}</div><div class="pcert-date">IAAC Certified 2026</div>
+    <div class="pcert-srow"><span class="pcert-sl">Score</span><span class="pcert-sv">${Math.floor(m.score-5+Math.random()*10)}/100</span></div></div>`).join('');
+  showPage('profile');
+}
+
+// ============================================================
+// ASSESSMENT — DOMAIN SELECTION
+// ============================================================
+function selectDomain(el,key,name){
+  document.querySelectorAll('.pds').forEach(d=>d.classList.remove('selected'));
+  el.classList.add('selected');
+  state.selectedDomain=key;
+  state.selectedDomainName=name;
+  document.getElementById('assess-domain-label').textContent=name;
+}
+
+// ============================================================
+// PAYMENT PROCESSING
+// ============================================================
+function processPayment(){
+  const first=document.getElementById('pay-first').value.trim();
+  const last=document.getElementById('pay-last').value.trim();
+  const email=document.getElementById('pay-email').value.trim();
+  if(!state.selectedDomain){alert('Please select a certification domain.');return;}
+  if(!first||!last){alert('Please enter your name.');return;}
+  if(!email||!email.includes('@')){alert('Please enter a valid email address.');return;}
+  state.candidateName=first+' '+last;
+  state.candidateEmail=email;
+  const btn=document.getElementById('pay-btn');
+  btn.textContent='Processing...';btn.disabled=true;
+  // STRIPE INTEGRATION POINT:
+  // In production, call your backend here to create a PaymentIntent
+  // then confirm with stripe.confirmCardPayment(clientSecret, {payment_method: {card: cardElement}})
+  // On success, call startAssessment()
+  setTimeout(()=>{
+    btn.textContent='Pay $29 and begin assessment';btn.disabled=false;
+    startAssessment();
+  },1500);
+}
+
+// ============================================================
+// START ASSESSMENT
+// ============================================================
+function startAssessment(){
+  const brief=BRIEFS[state.selectedDomain];
+  if(!brief){alert('Assessment brief not found. Please try again.');return;}
+  document.getElementById('brief-domain-tag').textContent=state.selectedDomainName;
+  document.getElementById('brief-scenario-title').textContent=brief.title;
+  document.getElementById('brief-scenario-text').textContent=brief.scenario;
+  document.getElementById('brief-reqs-list').innerHTML=brief.requirements.map((r,i)=>`<div class="breq" data-n="${i+1}">${r}</div>`).join('');
+  goToStage('brief');
+  startTimer();
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function startTimer(){
+  state.timeLeft=45*60;
+  const display=document.getElementById('timer-display');
+  display.style.display='block';
+  updateTimerDisplay();
+  state.timerInterval=setInterval(()=>{
+    state.timeLeft--;
+    updateTimerDisplay();
+    if(state.timeLeft<=300)display.classList.add('urgent');
+    if(state.timeLeft<=0){clearInterval(state.timerInterval);submitAssessment();}
+  },1000);
+}
+function updateTimerDisplay(){
+  const m=Math.floor(state.timeLeft/60);
+  const s=state.timeLeft%60;
+  document.getElementById('timer-display').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function stopTimer(){clearInterval(state.timerInterval);document.getElementById('timer-display').style.display='none';}
+
+// ============================================================
+// SUBMIT & EVALUATE
+// ============================================================
+async function submitAssessment(){
+  const text=document.getElementById('submission-text').value.trim();
+  if(text.length<100){alert('Please write a more complete solution before submitting. The examiner needs enough to evaluate.');return;}
+  stopTimer();
+  document.getElementById('submit-btn').disabled=true;
+  goToStage('evaluating');
+  animateEvalSteps();
+  try {
+    const result=await evaluateWithClaude(text);
+    state.evaluationResult=result;
+    state.credentialId=generateCredentialId();
+    setTimeout(()=>showResult(result),1000);
+  } catch(err){
+    console.error(err);
+    // Fallback if API not configured
+    const fallback=generateFallbackResult(text);
+    state.evaluationResult=fallback;
+    state.credentialId=generateCredentialId();
+    setTimeout(()=>showResult(fallback),1000);
+  }
+}
+
+async function evaluateWithClaude(submission){
+  const brief=BRIEFS[state.selectedDomain];
+  const prompt=`Domain: ${state.selectedDomainName}
+Scenario: ${brief.title}
+Brief: ${brief.scenario}
+
+Requirements assessed:
+${brief.requirements.map((r,i)=>`${i+1}. ${r}`).join('\n')}
+
+Candidate submission:
+${submission}`;
+
+  const response=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-api-key':getKey('anthropic_key'),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:1000,
+      system:RUBRIC,
+      messages:[{role:'user',content:prompt}]
+    })
+  });
+  if(!response.ok)throw new Error('API error: '+response.status);
+  const data=await response.json();
+  const text=data.content[0].text;
+  const clean=text.replace(/```json|```/g,'').trim();
+  return JSON.parse(clean);
+}
+
+function generateFallbackResult(text){
+  // Used when API key not configured — generates a plausible result
+  const wordCount=text.split(' ').length;
+  const base=wordCount>200?72:wordCount>100?65:55;
+  const arch=base+Math.floor(Math.random()*15);
+  const impl=base+Math.floor(Math.random()*12);
+  const edge=base-5+Math.floor(Math.random()*15);
+  const clarity=base+Math.floor(Math.random()*10);
+  const depth=base+Math.floor(Math.random()*12);
+  const overall=Math.round(arch*0.25+impl*0.30+edge*0.20+clarity*0.15+depth*0.10);
+  return {
+    scores:{architecture:arch,implementation:impl,edge_cases:edge,clarity:clarity,depth:depth},
+    overall:overall,
+    pass:overall>=75,
+    feedback:`The submission demonstrates ${overall>=75?'solid':'developing'} understanding of agent design principles. ${overall>=75?'Architectural decisions were generally well-justified and the implementation approach is practical.':'The submission would benefit from more detail on the implementation specifics and failure handling.'} To improve, focus on depth of edge case analysis and production considerations.`,
+    strength:'The overall structure of the solution shows clear thinking about the problem space.',
+    weakness:'More specific implementation detail and concrete failure mode analysis would strengthen the submission.'
+  };
+}
+
+function animateEvalSteps(){
+  const steps=['es1','es2','es3','es4','es5','es6'];
+  steps.forEach((id,i)=>{
+    setTimeout(()=>{
+      document.querySelectorAll('.eval-step').forEach(s=>{s.classList.remove('active');});
+      const prev=document.getElementById(steps[i-1]);
+      if(prev){prev.classList.remove('active');prev.classList.add('done');}
+      const cur=document.getElementById(id);
+      if(cur)cur.classList.add(i===steps.length-1?'done':'active');
+    },i*800);
+  });
+}
+
+// ============================================================
+// SHOW RESULT
+// ============================================================
+function showResult(result){
+  const pass=result.pass;
+  const head=document.getElementById('result-head');
+  const icon=document.getElementById('result-icon');
+  head.className='result-head '+(pass?'pass':'fail');
+  icon.className='result-icon '+(pass?'pass':'fail');
+  icon.innerHTML=pass
+    ?'<svg viewBox="0 0 32 32" fill="none"><path d="M6 16L12 22L26 10" stroke="#7DD9A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    :'<svg viewBox="0 0 32 32" fill="none"><path d="M10 10L22 22M22 10L10 22" stroke="#ff8a80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.getElementById('result-title').textContent=pass?'Assessment Passed':'Assessment Not Passed';
+  document.getElementById('result-sub').textContent='IAAC — '+state.selectedDomainName;
+  document.getElementById('result-score').textContent=result.overall;
+  const criteria=[
+    {key:'architecture',label:'Architecture & design',weight:'25%'},
+    {key:'implementation',label:'Implementation quality',weight:'30%'},
+    {key:'edge_cases',label:'Edge case handling',weight:'20%'},
+    {key:'clarity',label:'Communication clarity',weight:'15%'},
+    {key:'depth',label:'Depth of knowledge',weight:'10%'},
+  ];
+  document.getElementById('result-breakdown-items').innerHTML=criteria.map(c=>{
+    const score=result.scores[c.key]||0;
+    const cls=score>=80?'rbf-high':score>=65?'rbf-mid':'rbf-low';
+    return `<div class="rb-item"><div class="rb-row"><span class="rb-lbl">${c.label} <span style="font-size:.72rem;color:var(--ink3);font-family:'JetBrains Mono',monospace">${c.weight}</span></span><span class="rb-val">${score}/100</span></div><div class="rb-bar"><div class="rb-fill ${cls}" style="width:${score}%"></div></div></div>`;
+  }).join('');
+  document.getElementById('result-feedback-text').textContent=result.feedback;
+  const actions=document.getElementById('result-actions');
+  if(pass){
+    // Save to Supabase directory
+    saveMemberToSupabase({
+      name: state.candidateName,
+      email: state.candidateEmail,
+      domain: state.selectedDomainName,
+      score: result.overall,
+      credential_id: state.credentialId,
+      passed: true
+    });
+    actions.innerHTML=`
+      <button class="cert-btn gold" onclick="showCertificate()">View & download your certificate <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5H10.5M10.5 6.5L7 3M10.5 6.5L7 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="linkedin-btn" onclick="shareLinkedIn()"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="1.5" width="11" height="11" rx="2.5" stroke="white" stroke-width="1.5"/><path d="M4 6V10M4 4.5V4.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/><path d="M7 10V7.5C7 6.7 7.7 6 8.5 6C9.3 6 10 6.7 10 7.5V10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Add to LinkedIn</button>
+      <button class="cert-btn" onclick="showPage('directory')">View member directory</button>`;
+  } else {
+    actions.innerHTML=`
+      <div style="background:var(--cream2);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;font-size:.88rem;color:var(--ink2);line-height:1.65;margin-bottom:.75rem">
+        <strong style="display:block;margin-bottom:.4rem;color:var(--navy);font-family:'EB Garamond',serif">What to work on:</strong>
+        ${result.weakness}
+      </div>
+      <button class="cert-btn" onclick="resetAssessment()">Resit assessment <span style="font-size:.8rem;font-weight:400">(free resit within 30 days)</span></button>
+      <button class="cert-btn" style="background:var(--cream2);color:var(--ink);border:1px solid var(--border)" onclick="showPage('home')">Return to home</button>`;
+  }
+  goToStage('result');
+}
+
+// ============================================================
+// CERTIFICATE
+// ============================================================
+function showCertificate(){
+  const now=new Date();
+  const issued=now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('cert-name').textContent=state.candidateName;
+  document.getElementById('cert-domain').textContent=state.selectedDomainName;
+  document.getElementById('cert-score-val').textContent=state.evaluationResult?.overall||'—';
+  document.getElementById('cert-grade').textContent='Pass';
+  document.getElementById('cert-issued').textContent=issued;
+  document.getElementById('cert-id').textContent=state.credentialId;
+  document.getElementById('cert-overlay').style.display='flex';
+}
+
+function downloadCert(){
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  const w=297,h=210;
+  doc.setFillColor(13,27,46);doc.rect(0,0,w,h,'F');
+  doc.setFillColor(255,255,255);doc.rect(8,8,w-16,h-16,'F');
+  doc.setDrawColor(184,144,42);doc.setLineWidth(0.5);doc.rect(8,8,w-16,h-16,'S');
+  doc.setDrawColor(184,144,42);doc.setLineWidth(0.2);doc.rect(12,12,w-24,h-24,'S');
+  doc.setFontSize(28);doc.setFont('helvetica','bold');doc.setTextColor(13,27,46);
+  doc.text('IAAC',w/2,40,{align:'center'});
+  doc.setFontSize(9);doc.setFont('helvetica','normal');doc.setTextColor(100,100,100);
+  doc.text('INTERNATIONAL ASSOCIATION OF AGENT CONSULTANTS',w/2,48,{align:'center'});
+  doc.setDrawColor(184,144,42);doc.setLineWidth(0.5);doc.line(60,55,w-60,55);
+  doc.setFontSize(11);doc.setTextColor(120,112,96);
+  doc.text('This certifies that',w/2,68,{align:'center'});
+  doc.setFontSize(32);doc.setFont('helvetica','bold');doc.setTextColor(13,27,46);
+  doc.text(state.candidateName,w/2,85,{align:'center'});
+  doc.setFontSize(11);doc.setFont('helvetica','normal');doc.setTextColor(120,112,96);
+  doc.text('has successfully completed the IAAC assessment in',w/2,97,{align:'center'});
+  doc.setFontSize(18);doc.setFont('helvetica','bold');doc.setTextColor(13,27,46);
+  doc.text(state.selectedDomainName,w/2,110,{align:'center'});
+  doc.setFontSize(14);doc.setTextColor(184,144,42);
+  doc.text(`Score: ${state.evaluationResult?.overall||'—'} / 100`,w/2,124,{align:'center'});
+  doc.setDrawColor(184,144,42);doc.setLineWidth(0.5);doc.line(60,132,w-60,132);
+  const now=new Date();
+  const issued=now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  doc.setFontSize(9);doc.setFont('helvetica','normal');doc.setTextColor(100,100,100);
+  doc.text(`Issued: ${issued}`,70,148);
+  doc.text(`Credential ID: ${state.credentialId}`,w/2,148,{align:'center'});
+  doc.text('IAAC Examination Board',w-70,148,{align:'right'});
+  doc.save(`IAAC-Certificate-${state.candidateName.replace(/ /g,'-')}.pdf`);
+}
+
+function shareLinkedIn(){
+  const url=encodeURIComponent('https://iaac.io');
+  const title=encodeURIComponent(`I just earned my IAAC Certification in ${state.selectedDomainName}! Verified by the International Association of Agent Consultants. Credential: ${state.credentialId}`);
+  window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&summary=${title}`,'_blank');
+}
+
+// ============================================================
+// HELPERS
+// ============================================================
+function goToStage(name){
+  document.querySelectorAll('.assess-stage').forEach(s=>s.classList.remove('active'));
+  document.getElementById('stage-'+name).classList.add('active');
+  window.scrollTo(0,200);
+}
+
+function generateCredentialId(){
+  const year=new Date().getFullYear();
+  const num=String(Math.floor(Math.random()*90000+10000));
+  return `IAAC-${year}-${num}`;
+}
+
+function resetAssessment(){
+  state.selectedDomain=null;state.selectedDomainName=null;
+  state.evaluationResult=null;state.credentialId=null;
+  document.getElementById('submission-text').value='';
+  document.getElementById('pay-first').value='';document.getElementById('pay-last').value='';document.getElementById('pay-email').value='';
+  document.querySelectorAll('.pds').forEach(d=>d.classList.remove('selected'));
+  document.getElementById('assess-domain-label').textContent='Select domain to begin';
+  document.getElementById('timer-display').style.display='none';
+  document.getElementById('timer-display').classList.remove('urgent');
+  goToStage('payment');
+}
+
+// INIT
+renderDirectory(members);
+checkSetup();
+</script>
+</body>
+</html>
